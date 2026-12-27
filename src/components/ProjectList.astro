@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Shape from './Shape.astro';
+import { withBase } from '../lib/site';
+interface Props { projects: CollectionEntry<'projects'>[]; heading?: 'h2' | 'h3' }
+const { projects, heading: Heading = 'h3' } = Astro.props;
+---
+<ol class="projects">
+  {projects.map((p) => (
+    <li>
+      <div class="project-shape" style={`view-transition-name: shape-${p.id}`}><Shape name={p.data.formation} /></div>
+      <div>
+        <Heading class="project-title"><a href={withBase(`work/${p.id}/`)}>{p.data.title}</a></Heading>
+        <p>{p.data.finding}</p>
+        <p class="tech">{p.data.tech.slice(0, 4).join(', ')}</p>
+      </div>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,16 @@
+---
+/** A still, single-image version of a drawing for lists. */
+import { formations, type FormationName, type Tone } from '../lib/formations';
+interface Props { name: FormationName }
+const { name } = Astro.props;
+const W = 320, H = 190, R = 3.5;
+const paths = new Map<Tone, string>();
+for (const d of formations[name]().dots) {
+  if (d.tone === 'off') continue;
+  const r = R * d.scale, x = (d.x / 100) * (W - 16) + 8, y = (d.y / 100) * (H - 8) + 4;
+  paths.set(d.tone, `${paths.get(d.tone) ?? ''}M${(x - r).toFixed(2)} ${y.toFixed(2)}a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0 ${(2 * r).toFixed(2)} 0a${r.toFixed(2)} ${r.toFixed(2)} 0 1 0-${(2 * r).toFixed(2)} 0`);
+}
+---
+<svg class="shape" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+  {[...paths].map(([tone, d]) => <path class={tone} d={d} />)}
+</svg>

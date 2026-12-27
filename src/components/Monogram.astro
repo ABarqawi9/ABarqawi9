@@ -1,0 +1,9 @@
+---
+interface Props { size?: number }
+const { size = 34 } = Astro.props;
+---
+<svg class="monogram" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
+  <circle cx="6.8" cy="21.4" r="5.2" fill="none" stroke="currentColor" stroke-width="3.2" />
+  <circle cx="24.6" cy="21.4" r="6.8" fill="var(--mark)" />
+  <path d="M13 14.6v13.6M18.4 3v25.2" stroke="currentColor" stroke-width="3.2" />
+</svg>

@@ -1,0 +1,16 @@
+---
+import { navigation, profile } from '../data/profile';
+import { withBase } from '../lib/site';
+---
+<footer id="contact" class="contact" tabindex="-1">
+  <div class="wrap">
+    <h2>Hiring a junior developer? Let’s talk.</h2>
+    <p class="email"><a href={`mailto:${profile.email}`}>{profile.email}</a>
+      <button class="needs-js" type="button" data-copy-email>Copy email</button></p>
+    <div class="contact-foot">
+      <ul><li><a href={profile.linkedin}>LinkedIn</a></li><li><a href={profile.github}>GitHub</a></li><li><a href={withBase(profile.cv)} download>Download CV (PDF)</a></li></ul>
+      <ul>{navigation.map((n) => <li><a href={withBase(n.path)}>{n.label}</a></li>)}</ul>
+      <p>{profile.name}, {profile.location}</p>
+    </div>
+  </div>
+</footer>

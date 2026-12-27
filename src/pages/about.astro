@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import photo from '../assets/abdelrahman.jpg';
+import { profile, skills } from '../data/profile';
+---
+<Base title="About" description="About Abdelrahman Barqawi: a data science and AI graduate in Amman who builds data projects, web apps and desktop tools.">
+  <div class="wrap about">
+    <div>
+      <h1>About me</h1>
+      <p class="lede">I like taking a question or a small annoyance and building something that answers it.</p>
+      <p>Sometimes that’s a chart: what do happier countries have in common? Sometimes it’s a tool, like the button panel I made because I wanted a Stream Deck without buying one.</p>
+      <p>I studied Data Science and Artificial Intelligence at the American University of Madaba and graduated in February 2026. During my degree I trained in C# and .NET at ProgressSoft in Amman.</p>
+      <p>Since then I’ve worked in customer support, travel bookings and loan applications, by phone and live chat. Now I want to put that together with software, in a junior developer role.</p>
+      <p>Outside code, I edit videos. Some are on <a href={profile.youtube}>my YouTube channel</a>.</p>
+    </div>
+    <Image class="portrait" src={photo} alt="Abdelrahman Barqawi, with short dark hair and a beard, wearing a blue hoodie" width={460} height={460} loading="eager" />
+  </div>
+  <section class="wrap band" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Skills and where I used them">
+      <table class="skills"><thead><tr><th scope="col">Language</th><th scope="col">Tools and topics</th><th scope="col">Where I used it</th></tr></thead>
+        <tbody>{skills.shown.map((s) => <tr><th scope="row">{s.group}</th><td>{s.items}</td><td>{s.where}</td></tr>)}</tbody></table>
+    </div>
+    <p class="also"><strong>Also on my CV:</strong> {skills.also.join(', ')}.</p>
+  </section>
+</Base>

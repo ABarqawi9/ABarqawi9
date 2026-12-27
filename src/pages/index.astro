@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getCollection } from 'astro:content';
+import { formations } from '../lib/formations';
+import { getProjects } from '../lib/projects';
+import { languages, profile } from '../data/profile';
+import { formatMonth, withBase } from '../lib/site';
+const projects = await getProjects();
+const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
+const names = [...new Set(projects.map((p) => p.data.formation)), 'initials' as const];
+const shapes = Object.fromEntries(names.map((n) => [n, formations[n]()]));
+const first = projects[0];
+if (!first) throw new Error('Publish at least one project');
+const schema = {
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person', name: profile.name, url: new URL(withBase(''), Astro.site).href, email: `mailto:${profile.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Amman', addressCountry: 'JO' },
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'American University of Madaba' },
+    knowsLanguage: languages.map((l) => l.name), sameAs: [profile.github, profile.linkedin],
+  },
+};
+---
+<Base schema={schema}>
+  <section class="hero wrap">
+    <h1>Abdelrahman <span>Barqawi</span></h1>
+    <div class="intro">
+      <p class="lede">{profile.intro}</p>
+      <p class="place">{profile.location}</p>
+      <div class="actions">
+        <a class="button" href={withBase('work/')}>See my work</a>
+        <a class="button quiet" href={withBase(profile.cv)} download>Download CV</a>
+      </div>
+      <p class="links"><a href={profile.github}>GitHub</a><a href={profile.linkedin}>LinkedIn</a></p>
+    </div>
+    <div class="explorer" data-explorer>
+      <div class="picker needs-js" role="tablist" aria-label="Choose a project to draw">
+        {projects.map((p, i) => (
+          <button type="button" role="tab" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-shape={p.data.formation}>{p.data.short}</button>
+        ))}
+      </div>
+      <Field name={first.data.formation} />
+      {projects.map((p, i) => (
+        <div class="caption" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} hidden={i !== 0}>
+          <p>{p.data.caption}</p>
+          <a href={withBase(`work/${p.id}/`)}>{p.data.title}</a>
+        </div>
+      ))}
+    </div>
+    <script is:inline type="application/json" id="shapes" set:html={JSON.stringify(shapes)} />
+  </section>
+
+  <section class="wrap band" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+    <ProjectList projects={projects} />
+    <p class="more"><a href={withBase('work/')}>All projects, including smaller ones</a></p>
+  </section>
+
+  <section class="wrap band" aria-labelledby="exp-title">
+    <h2 id="exp-title">Experience</h2>
+    <ul class="job-lines">
+      {jobs.map(({ data: j }) => (
+        <li><strong>{j.role}</strong><div><span>{j.organisation}</span><span class="dates">{formatMonth(j.start)} to {j.end ? formatMonth(j.end) : 'now'}</span></div></li>
+      ))}
+    </ul>
+    <p class="more"><a href={withBase('experience/')}>What I did in each role</a></p>
+  </section>
+</Base>

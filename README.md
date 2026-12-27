@@ -2,7 +2,7 @@
 
 I'm a Data Science and Artificial Intelligence graduate. I enjoy analyzing data, building with Python, and turning ideas into small, working applications.
 
-🌐 **Portfolio:** [abarqawi9.github.io/ABarqawi](https://abarqawi9.github.io/ABarqawi/)
+🌐 **Portfolio:** [abarqawi9.github.io/ABarqawi9](https://abarqawi9.github.io/ABarqawi9/)
 📫 **Email:** [abdelrahmanbarqawi9@gmail.com](mailto:abdelrahmanbarqawi9@gmail.com)
 
 ## Featured projects

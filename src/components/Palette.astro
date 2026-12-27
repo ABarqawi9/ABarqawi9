@@ -1,0 +1,32 @@
+---
+import { getProjects } from '../lib/projects';
+import { navigation, profile } from '../data/profile';
+import { withBase } from '../lib/site';
+const projects = await getProjects();
+const items = [
+  { label: 'Home', group: 'Page', href: withBase('') },
+  ...navigation.map((n) => ({ label: n.label, group: 'Page', href: withBase(n.path) })),
+  { label: 'Contact', group: 'Page', href: '#contact' },
+  ...projects.map((p) => ({ label: p.data.title, group: 'Project', href: withBase(`work/${p.id}/`) })),
+  { label: 'Copy email address', group: 'Action', action: 'copy' },
+  { label: 'Download CV', group: 'Action', href: withBase(profile.cv), download: true },
+  { label: 'Switch colour theme', group: 'Action', action: 'theme' },
+  { label: 'Open GitHub', group: 'Link', href: profile.github },
+  { label: 'Open LinkedIn', group: 'Link', href: profile.linkedin },
+];
+---
+<dialog class="palette" data-palette aria-label="Search and menu">
+  <div class="palette-top">
+    <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search pages, projects and actions" placeholder="Search pages and projects" autocomplete="off" spellcheck="false" data-palette-input />
+    <button type="button" data-palette-close>Close</button>
+  </div>
+  <ul id="palette-list" role="listbox" aria-label="Results">
+    {items.map((item, i) => (
+      <li id={`palette-${i}`} role="option" aria-selected="false" data-href={item.href} data-action={'action' in item ? item.action : undefined} data-download={'download' in item ? '' : undefined}>
+        <span>{item.label}</span><small>{item.group}</small>
+      </li>
+    ))}
+  </ul>
+  <p class="palette-empty" hidden data-palette-empty>Nothing matches. Try “work” or “CV”.</p>
+</dialog>
+<p class="toast" role="status" data-toast></p>

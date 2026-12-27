@@ -1,0 +1,22 @@
+[
+  {
+    "id": "concentrix", "order": 1, "role": "Customer Service Advisor", "organisation": "Concentrix", "place": "Amman",
+    "start": "2026-10", "end": null,
+    "points": ["Support customers and delivery riders by live chat for a food delivery company in the UK, Ireland and Belgium.", "Log riders’ issues, issue refunds when needed, and calm down angry customers."]
+  },
+  {
+    "id": "extensya", "order": 2, "role": "Reservations Agent", "organisation": "Extensya", "note": "Client: Etihad Airways", "place": "Amman",
+    "start": "2026-09", "end": "2026-10",
+    "points": ["Booked flights in Amadeus for customers by phone, including multi-stop and return trips across several countries.", "Arranged seats, cabin class, extra luggage and pet travel, and explained the fees."]
+  },
+  {
+    "id": "black-oasis", "order": 3, "role": "Digital Specialist Agent", "organisation": "Black Oasis", "place": "Amman",
+    "start": "2026-03", "end": "2026-06",
+    "points": ["Made 700 to 1,100 outbound calls per 8-hour shift to people who had applied for loans through partner companies.", "Verified applicants’ identity and contact details, handling sensitive personal data on every application.", "Handled calls with Spanish-speaking customers using a translated script."]
+  },
+  {
+    "id": "progresssoft", "order": 4, "role": "Software Development Intern", "organisation": "ProgressSoft", "place": "Amman",
+    "start": "2025-07", "end": "2025-08",
+    "points": ["Trained in C# and .NET by building image-processing exercises with System.Drawing, including black-and-white conversion and image rotation."]
+  }
+]
