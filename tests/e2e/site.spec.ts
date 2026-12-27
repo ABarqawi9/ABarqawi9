@@ -65,6 +65,19 @@ test('dots stay on their labels when the window is resized', async ({ page }) =>
   expect(Math.abs((await centre('.field i.highlight')) - (await centre('.note.point')))).toBeLessThan(3);
 });
 
+test('experience line fills as you scroll and empties on the way back', async ({ page }) => {
+  await page.goto('');
+  const reached = page.locator('[data-timeline] li.reached');
+  await expect(page.locator('[data-timeline] time[datetime="2026-10"]').first()).toHaveText('Oct 2026');
+  await expect(reached).toHaveCount(0);
+  await page.locator('[data-node]').nth(1).evaluate((el) => scrollTo(0, el.getBoundingClientRect().top + scrollY - innerHeight / 2));
+  await expect(reached).toHaveCount(2);
+  await page.locator('#contact').evaluate((el) => el.scrollIntoView());
+  await expect(reached).toHaveCount(4);
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(reached).toHaveCount(0);
+});
+
 test('typing "ab" spells the monogram', async ({ page }) => {
   await page.goto('');
   await page.keyboard.type('ab');

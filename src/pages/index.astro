@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
 import ProjectList from '../components/ProjectList.astro';
+import Timeline from '../components/Timeline.astro';
 import { getCollection } from 'astro:content';
 import { formations } from '../lib/formations';
 import { getProjects } from '../lib/projects';
 import { languages, profile } from '../data/profile';
-import { formatMonth, withBase } from '../lib/site';
+import { withBase } from '../lib/site';
 const projects = await getProjects();
 const jobs = (await getCollection('experience')).sort((a, b) => a.data.order - b.data.order);
 const names = [...new Set(projects.map((p) => p.data.formation)), 'initials' as const];
@@ -60,11 +61,7 @@ const schema = {
 
   <section class="wrap band" aria-labelledby="exp-title">
     <h2 id="exp-title">Experience</h2>
-    <ul class="job-lines">
-      {jobs.map(({ data: j }) => (
-        <li><strong>{j.role}</strong><div><span>{j.organisation}</span><span class="dates">{formatMonth(j.start)} to {j.end ? formatMonth(j.end) : 'now'}</span></div></li>
-      ))}
-    </ul>
-    <p class="more"><a href={withBase('experience/')}>What I did in each role</a></p>
+    <Timeline jobs={jobs} />
+    <p class="more"><a href={withBase('experience/')}>Education, certificate and languages</a></p>
   </section>
 </Base>

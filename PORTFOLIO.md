@@ -29,7 +29,7 @@ Then open the address it prints.
 - **Jobs:** `src/data/experience.json`
 - **Education, certificate, about text:** `src/pages/experience.astro` and `src/pages/about.astro`
 - **CV:** replace `public/documents/Abdelrahman_Barqawi_CV.pdf` and keep the file name. The current copy leaves out the phone number because the site is public.
-- **Photo:** replace `src/assets/abdelrahman.jpg`
+- **Portrait:** replace `src/assets/portrait.png`. The editable drawing is `art/portrait.svg`
 
 ### Add a project
 
