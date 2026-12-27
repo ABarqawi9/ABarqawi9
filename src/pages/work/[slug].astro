@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import { getProjects } from '../../lib/projects';
+import { profile } from '../../data/profile';
+import { withBase } from '../../lib/site';
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project, i) => ({ params: { slug: project.id }, props: { project, next: projects[(i + 1) % projects.length] ?? project } }));
+}
+const { project, next } = Astro.props;
+const { data: p } = project;
+const { Content } = await render(project);
+const schema = { '@type': 'SoftwareSourceCode', name: p.title, description: p.summary, codeRepository: p.repo, author: { '@type': 'Person', name: profile.name } };
+---
+<Base title={p.title} description={p.summary} schema={schema}>
+  <article>
+    <header class="wrap case-head">
+      <h1>{p.title}</h1>
+      <p class="lede">{p.summary}</p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>{p.kind}</dd></div>
+        <div><dt>Built with</dt><dd>{p.tech.join(', ')}</dd></div>
+        <div><dt>Links</dt><dd class="links">{p.demo && <a href={p.demo}>Live app</a>}<a href={p.repo}>Source code</a></dd></div>
+      </dl>
+    </header>
+    <figure class="wrap case-field" style={`view-transition-name: shape-${project.id}`}>
+      <Field name={p.formation} />
+      <figcaption>{p.caption}</figcaption>
+    </figure>
+    <div class="wrap case-body">
+      <div class="prose">
+        <Content />
+      </div>
+      {(p.figure || p.bars) && (
+        <div class="case-side">
+          {p.figure && <figure><Image src={p.figure.src} alt={p.figure.alt} widths={[400, 800]} sizes="(min-width: 900px) 420px, 92vw" /><figcaption>{p.figure.caption}</figcaption></figure>}
+          {p.bars && (
+            <figure class="bars"><figcaption>{p.bars.title}</figcaption>
+              <ul>{p.bars.items.map((b) => <li><span>{b.label}</span><b>{b.value.toFixed(2)}</b><i style={`--v:${b.value / (p.bars?.max ?? 1)}`} /></li>)}</ul>
+            </figure>
+          )}
+        </div>
+      )}
+    </div>
+  </article>
+  <nav class="wrap next" aria-label="Next project"><p>Next project</p><a href={withBase(`work/${next.id}/`)}>{next.data.title}</a></nav>
+</Base>

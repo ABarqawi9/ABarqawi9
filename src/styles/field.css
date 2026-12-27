@@ -1,0 +1,51 @@
+.field { container-type: size; width: 100%; aspect-ratio: 1 / 1; max-height: 74vh; }
+@media (min-width: 620px) { .field { aspect-ratio: 16 / 8; } }
+.field-area { position: relative; width: 100%; height: 100%; touch-action: pan-y; }
+.field i {
+  --d: round(clamp(7px, 1.45cqmax, 16px), 2px);
+  position: absolute; left: calc(var(--d) / -2); top: calc(var(--d) / -2); width: var(--d); height: var(--d); border-radius: 50%;
+  background: var(--ink); translate: calc(var(--x) * 1cqw) calc(var(--y) * 1cqh); scale: calc(var(--s) * var(--lens, 1));
+  transition: scale 260ms var(--out);
+}
+/* Only while changing shape, so dots keep up when the window is resized. */
+.field.moving i { transition: translate var(--travel) var(--out) var(--wait, 0ms), scale 260ms var(--out), background-color var(--ui) linear var(--wait, 0ms); }
+.field i.negative { background: var(--negative); }
+.field i.neutral { background: var(--neutral); }
+.field i.positive { background: var(--positive); }
+.field i.highlight { background: var(--mark); box-shadow: 0 0 0 1.5px var(--ink); z-index: 1; }
+[data-shape='happiness'] i.base { opacity: .82; }
+.field-notes { position: absolute; inset: 0; transition: opacity 200ms; }
+.field-notes.away { opacity: 0; }
+.rule { position: absolute; left: 3%; right: 0; top: calc(var(--y) * 1%); height: 1px; background: var(--line); }
+.note { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); translate: 0 -50%; font-size: .9rem; line-height: 1.1; font-stretch: 80%; color: var(--soft); white-space: nowrap; }
+.note.middle { translate: -50% -50%; }
+.note.end { left: auto; right: calc(100% - var(--x) * 1%); }
+.note.point { color: var(--ink); font-weight: 700; text-shadow: 0 0 3px var(--ground), 0 0 3px var(--ground), 0 0 5px var(--ground); z-index: 2; }
+.note.key { display: flex; align-items: center; gap: .5rem; }
+.note.key::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.note.negative { --c: var(--negative); }
+.note.neutral { --c: var(--neutral); }
+.note.positive { --c: var(--positive); }
+.tip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; opacity: 0; padding: .35rem .6rem; border-radius: 3px; background: var(--ink); color: var(--ground); font-size: .95rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: opacity 120ms; }
+.tip.show { opacity: 1; }
+@container (max-width: 560px) {
+  .note { font-size: .78rem; font-stretch: 68%; }
+  [data-shape='airlines'] .note.axis { white-space: normal; text-align: center; width: 3.4rem; }
+}
+
+.picker { display: flex; flex-wrap: wrap; gap: .35rem .4rem; margin: 0 0 1.1rem -.8rem; }
+.picker button { min-height: 44px; padding: .3rem .8rem; background: none; border: 0; border-radius: 3px; font-weight: 500; transition: background-color var(--hover), color var(--hover), transform var(--press); }
+.picker button:active { transform: scale(.97); }
+.picker button[aria-selected='true'] { background: var(--mark); color: var(--on-mark); font-weight: 600; }
+@media (hover: hover) { .picker button:not([aria-selected='true']):hover { background: var(--raised); } }
+@media (max-width: 480px) { .picker { gap: .1rem 0; } .picker button { padding: .3rem .65rem; } }
+.caption { display: flex; flex-wrap: wrap; gap: .4rem 2rem; justify-content: space-between; margin-top: 1rem; min-height: 3.4rem; }
+.caption p { max-width: 58ch; color: var(--soft); }
+.caption a { font-weight: 600; padding-block: .1rem; }
+
+.shape { width: 100%; }
+.shape path { fill: var(--ink); }
+.shape .negative { fill: var(--negative); }
+.shape .neutral { fill: var(--neutral); }
+.shape .positive { fill: var(--positive); }
+.shape .highlight { fill: var(--mark); stroke: var(--ink); stroke-width: 1; }

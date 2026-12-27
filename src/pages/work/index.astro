@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { getProjects } from '../../lib/projects';
+import { smallProjects } from '../../data/profile';
+const projects = await getProjects();
+---
+<Base title="Work" description="Projects by Abdelrahman Barqawi: data analysis, natural language processing, a cloud web app and desktop tools, with source code.">
+  <div class="wrap page-head"><h1>Work</h1><p class="lede">Data analysis, a web app and desktop tools. Each case study says what I built, how it works and what I’d improve.</p></div>
+  <section class="wrap" aria-label="Case studies"><ProjectList projects={projects} heading="h2" /></section>
+  <section class="wrap band" aria-labelledby="small-title">
+    <h2 id="small-title">Smaller programs</h2>
+    <ul class="small-projects">
+      {smallProjects.map((p) => <li><h3><a href={p.url}>{p.name}</a></h3><p>{p.text}</p><p class="tech">{p.tech}</p></li>)}
+    </ul>
+  </section>
+</Base>

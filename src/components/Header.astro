@@ -1,0 +1,20 @@
+---
+import Monogram from './Monogram.astro';
+import { navigation, profile } from '../data/profile';
+import { withBase } from '../lib/site';
+const here = Astro.url.pathname;
+const current = (path: string) => (here === withBase(path) ? 'page' : here.startsWith(withBase(path)) ? 'true' : undefined);
+---
+<header class="site-header wrap">
+  <a class="home-link" href={withBase('')} aria-label={`${profile.name}, home`}><Monogram /></a>
+  <nav aria-label="Main">
+    {navigation.map((n) => <a href={withBase(n.path)} aria-current={current(n.path)}>{n.label}</a>)}
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="tools">
+    <a class="tool menu-link" href="#contact" data-open-palette aria-haspopup="dialog"><span class="wide">Search</span><kbd class="wide" data-shortcut>Ctrl K</kbd><span class="narrow">Menu</span></a>
+    <button class="tool icon needs-js" type="button" data-theme-toggle aria-label="Switch colour theme">
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M10 2.8a7.2 7.2 0 0 1 0 14.4z" fill="currentColor" /></svg>
+    </button>
+  </div>
+</header>

@@ -1,0 +1,17 @@
+---
+import { formations, type FormationName } from '../lib/formations';
+interface Props { name: FormationName; caption?: string }
+const { name } = Astro.props;
+const shape = formations[name]();
+---
+{/* Decorative for screen readers: the same facts are in the caption and case study. */}
+<div class="field" data-field data-shape={name} aria-hidden="true">
+  <div class="field-area">
+    <div class="field-notes">
+      {shape.rules.map((y) => <span class="rule" style={`--y:${y}`} />)}
+      {shape.marks.map((m) => <span class:list={['note', m.kind, m.align, m.tone]} style={`--x:${m.x};--y:${m.y}`}>{m.text}</span>)}
+    </div>
+    {shape.dots.map((d) => <i class={d.tone} style={`--x:${d.x};--y:${d.y};--s:${d.scale}`} />)}
+    <span class="tip" data-tip></span>
+  </div>
+</div>

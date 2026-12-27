@@ -1,0 +1,23 @@
+---
+/** Homepage experience: a line that fills, and a dot that travels, as you scroll. */
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth } from '../lib/site';
+interface Props { jobs: CollectionEntry<'experience'>[] }
+const { jobs } = Astro.props;
+---
+<div class="timeline" data-timeline>
+  <div class="timeline-track needs-js" aria-hidden="true"><span class="timeline-fill" data-fill></span><span class="timeline-ball" data-ball></span></div>
+  <ol>
+    {jobs.map(({ data: j }) => (
+      <li>
+        <p class="when"><time datetime={j.start}>{formatMonth(j.start)}</time><span>to {j.end ? <time datetime={j.end}>{formatMonth(j.end)}</time> : 'now'}</span></p>
+        <span class="node" data-node aria-hidden="true"></span>
+        <div class="what">
+          <h3>{j.role}</h3>
+          <p class="org">{j.organisation}, {j.place}{j.note && `. ${j.note}`}</p>
+          <ul>{j.points.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>

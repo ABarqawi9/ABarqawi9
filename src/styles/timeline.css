@@ -1,0 +1,33 @@
+.timeline { --dot: 22px; --cols: minmax(0, 1fr); position: relative; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.timeline > ol > li { position: relative; display: grid; grid-template-columns: var(--cols); padding: 0 0 clamp(3rem, 7vw, 6.5rem) 3.25rem; }
+.timeline > ol > li:last-child { padding-bottom: 0; }
+
+/* The unfilled line runs from each circle to the next, so it also works without scripts. */
+.timeline .node { position: absolute; left: 0; top: .35rem; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--ground); border: 3px solid var(--line); z-index: 2; transition: border-color var(--ui), background-color var(--ui); }
+.timeline > ol > li:not(:last-child)::before { content: ''; position: absolute; left: calc(var(--dot) / 2 - 1.5px); top: 1rem; bottom: -1rem; width: 3px; background: var(--line); }
+.timeline .reached .node, html:not(.js) .timeline .node { border-color: var(--ink); background: var(--mark); }
+
+.timeline-track { position: absolute; left: 0; top: 0; width: var(--dot); height: 0; pointer-events: none; }
+.timeline-fill { position: absolute; left: calc(var(--dot) / 2 - 1.5px); top: 0; width: 3px; height: 100%; background: var(--ink); transform-origin: top; transform: scaleY(0); z-index: 1; }
+.timeline-ball { position: absolute; left: -4px; top: -15px; width: 30px; height: 30px; border-radius: 50%; background: var(--mark); border: 3px solid var(--ink); z-index: 3; }
+
+.when { font-stretch: 72%; font-weight: 700; font-size: var(--step-2); line-height: 1; letter-spacing: -.012em; color: var(--soft); transition: color var(--ui); }
+.when > span { display: block; margin-top: .4rem; font-stretch: 100%; font-weight: 400; font-size: var(--step-0); letter-spacing: 0; line-height: 1.4; color: var(--soft); }
+.reached .when, html:not(.js) .when { color: var(--ink); }
+.what { margin-top: 1rem; }
+.what h3 { font-size: clamp(1.6rem, 1.25rem + 1.4vw, 2.5rem); }
+.what .org { margin-top: .4rem; }
+.what ul { list-style: disc; padding-left: 1.2rem; margin-top: .9rem; max-width: 60ch; }
+.what li + li { margin-top: .4rem; }
+
+@media (min-width: 900px) {
+  .timeline { --cols: minmax(270px, 4fr) 9fr; --gap: clamp(2rem, 5vw, 6rem); display: grid; grid-template-columns: var(--cols); column-gap: var(--gap); }
+  .timeline > ol { grid-column: 1 / -1; grid-row: 1; }
+  .timeline-track { position: relative; grid-column: 2; grid-row: 1; }
+  .timeline > ol > li { column-gap: var(--gap); padding-left: 0; }
+  .timeline .node, .timeline > ol > li:not(:last-child)::before { grid-column: 2; grid-row: 1; }
+  .timeline .node { position: relative; }
+  .timeline > ol > li:not(:last-child)::before { position: relative; top: 1rem; bottom: auto; height: calc(100% + clamp(3rem, 7vw, 6.5rem)); }
+  .when { grid-column: 1; grid-row: 1; }
+  .what { grid-column: 2; grid-row: 1; margin-top: 0; padding-left: 4rem; }
+}
